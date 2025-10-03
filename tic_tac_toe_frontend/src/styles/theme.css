@@ -1,0 +1,126 @@
+:root {
+  /* Ocean Professional Theme */
+  --primary: #2563EB;
+  --secondary: #F59E0B;
+  --error: #EF4444;
+  --background: #f9fafb;
+  --surface: #ffffff;
+  --text: #111827;
+
+  /* Component Specific */
+  --board-border: #e2e8f0;
+  --square-hover: rgba(37, 99, 235, 0.1);
+  --square-active: rgba(37, 99, 235, 0.2);
+  --winning-line: rgba(245, 158, 11, 0.3);
+
+  /* Layout */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  
+  /* Animation */
+  --transition: all 0.2s ease;
+}
+
+/* Base Styles */
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: -apple-system, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Button Styles */
+.btn {
+  background-color: var(--surface);
+  border: 1px solid var(--board-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background-color: var(--square-hover);
+}
+
+.btn:active {
+  background-color: var(--square-active);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Game Layout */
+.game-container {
+  margin: 2rem auto;
+  max-width: 1200px;
+  padding: 0 1rem;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 2rem auto;
+  max-width: 320px;
+  background: var(--board-border);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.square {
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+  transition: var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.square:hover {
+  background-color: var(--square-hover);
+}
+
+.square.winning {
+  background-color: var(--winning-line);
+}
+
+.status-bar {
+  text-align: center;
+  margin: 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.history-panel {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+}
